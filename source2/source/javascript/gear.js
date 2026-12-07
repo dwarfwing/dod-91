@@ -10,6 +10,7 @@ const moveToGearlist = async function({trigger,attributes,sections,casc}) {
       equipped: attributes[`${row}_equipped`],
       amount: attributes[`${row}_amount`],
       weight: attributes[`${row}_weight`],
+      description: attributes[`${row}_description`],
    });
    k.removeRepeatingRow(row,attributes,sections);
    k.log(`MoveD to Storage, SETTING ENCUMBRANCE`);
