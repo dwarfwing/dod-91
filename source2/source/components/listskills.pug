@@ -20,6 +20,10 @@ mixin listSkills({name,attr,transl,fields,array,cost,b,impr,exp})
                +text({name:skill.attr+'_type',value:skillType,class:'hidden'})
                +text({name:skill.attr+'_attr',value:ge,class:'hidden'})
                +number({name:skill.attr+'_b',value:0,class:'hidden'})
+               +checkbox({name:skill.attr+'_improve_secret',value:1,class:'improve-mark improve-mark-normal hidden'})
+               +number({name:skill.attr+'_improve_secret_value',value:0,class:'improve-mark-value improve-mark-value-secret hidden'})
+               +checkbox({name:skill.attr+'_improve_perfect_secret',value:1,class:'improve-mark improve-mark-perfect hidden'})
+               +number({name:skill.attr+'_improve_perfect_secret_value',value:0,class:'improve-mark-value improve-mark-perfect-value-secret hidden'})
                //-+checkbox({name:skill.attr+'_type',value:'b',class:'type-b-selected hidden'})
                if bskill
                   label.label-input.input-count-6

@@ -113,6 +113,24 @@ mixin spells
                            label: 'Varaktighet:',
                            inputObj: {name:'duration',type:'text'}
                         })
+                     .spell-info.spell-effect
+                        +checkbox({name:'effect1',value:1})
+                        //-span Effekt 
+                        +select({name:'effect1 type'})
+                           +option({value:'',selected:true,disabled:true})
+                              |Effekt
+                           +option({value:'damage'})
+                              |Skada
+                           +option({value:'healing'})
+                              |Hela
+                           +option({value:'time'})
+                              |Tid
+                           +option({value:'other'})
+                              |Annat
+                        span : 
+                        +text({name:'effect1 dice',placeholder:'[ET6+E]'})
+                        +checkbox({name:'effect1 hitarea',value:1})
+                        span Träffområde
                      //-+adaptiveTextarea({name:'description',placeholder:'Beskrivning...','data-i18n-placeholder':'description'})(class='text-description')
                      //-.text-description
                      +textarea({name:'description',placeholder:'Beskrivning...','data-i18n-placeholder':'description'})(class='description')
@@ -146,6 +164,13 @@ mixin spells
          }
          input[type=checkbox].describe {
             left: 5rem; 
+            left: calc(100% - 13rem);
+         }
+         .spell-row.collapse-container .collapse:not(:checked) ~ input[type=checkbox].describe {
+            left: calc(100% - 16rem); 
+         }
+         .spell-row.collapse-container .collapse:checked ~ input[type=checkbox].describe {
+            left: calc(100% - 13rem);
          }
          & > .repcontainer {
             //display: grid; 
@@ -259,6 +284,21 @@ mixin spells
             .expanded {
                line-height: unset; 
                height: auto;
+               .spell-info.spell-effect {
+                  border-top: 1px dashed var(--border-color);
+                  display: grid; 
+                  grid-template-columns: 2rem auto 0.5rem 5rem 2rem 1fr;  
+                  & > * { border: 0; width: 100%; }
+                  input[type=checkbox] {
+                     border: 1px solid var(--border-color);
+                     width: 1rem; 
+                     height: 1rem; 
+                  }
+                  select {
+                     appearance: auto;
+                     align-items: center;  
+                  }
+               }
             }
             span.select-span.type-select {
                position: relative; 

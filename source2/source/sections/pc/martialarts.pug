@@ -120,6 +120,27 @@ mixin martialarts
          &.martialart-header:not(.skill-row-martialart1) {
             border-top: 3px solid var(--border-color);
          }
+         &.collapse-container .collapse:not(:checked) ~ input[type=checkbox].describe {
+            left: calc(100% - 3.5rem); 
+         }
+         &.collapse-container .collapse:checked ~ input[type=checkbox].describe {
+            left: calc(100% - 1rem);
+         }
+      }      
+      .repcontainer div:first-of-type .skill-row .expanded .label-input span {
+         position: relative; 
+      }
+      .repcontainer div:first-of-type .skill-row .expanded .label-input span:before {
+         content: "Kost.";
+         font-size: 75%;
+         position: absolute;
+         top: 0;
+         left: 0;
+         right: 0;
+         width: 100%;
+         height: 0.75rem;
+         line-height: 0.75rem;
+         text-align: center;
       }
       .martialart-header {
          .expanded {

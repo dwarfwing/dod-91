@@ -2384,6 +2384,9 @@ body .ui-dialog .tab-content .charsheet .section-gear .box-animal .box-header h1
 body .ui-dialog .tab-content .charsheet .section-gear .box-herbsndrugs .box-header h1:after {
   content: "eco";
 }
+body .ui-dialog .tab-content .charsheet .section-gear .gear-row input[type=text] {
+  text-transform: none;
+}
 body .ui-dialog .tab-content .charsheet .section-gear .expanded {
   position: relative;
   background-color: transparent;
@@ -2892,6 +2895,27 @@ body .ui-dialog .tab-content .charsheet .box-martialarts span {
 body .ui-dialog .tab-content .charsheet .box-martialarts .skill-row.martialart-header:not(.skill-row-martialart1) {
   border-top: 3px solid var(--border-color);
 }
+body .ui-dialog .tab-content .charsheet .box-martialarts .skill-row.collapse-container .collapse:not(:checked) ~ input[type=checkbox].describe {
+  left: calc(100% - 3.5rem);
+}
+body .ui-dialog .tab-content .charsheet .box-martialarts .skill-row.collapse-container .collapse:checked ~ input[type=checkbox].describe {
+  left: calc(100% - 1rem);
+}
+body .ui-dialog .tab-content .charsheet .box-martialarts .repcontainer div:first-of-type .skill-row .expanded .label-input span {
+  position: relative;
+}
+body .ui-dialog .tab-content .charsheet .box-martialarts .repcontainer div:first-of-type .skill-row .expanded .label-input span:before {
+  content: "Kost.";
+  font-size: 75%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 0.75rem;
+  line-height: 0.75rem;
+  text-align: center;
+}
 body .ui-dialog .tab-content .charsheet .box-martialarts .martialart-header .expanded .input-0 {
   position: relative;
   vertical-align: baseline;
@@ -3162,6 +3186,53 @@ body .ui-dialog .tab-content .charsheet .section-weapons .repitem span.slash {
 }
 body .ui-dialog .tab-content .charsheet .section-weapons .repitem .smaller-text {
   font-size: 90%;
+}
+body .ui-dialog .tab-content .charsheet .section-weaponskills .box-weapontechniques .skill-row.collapse-container .collapse:not(:checked) ~ input[type=checkbox].describe {
+  left: calc(100% - 13.5rem);
+}
+body .ui-dialog .tab-content .charsheet .section-weaponskills .box-weapontechniques .skill-row.collapse-container .collapse:checked ~ input[type=checkbox].describe {
+  left: calc(100% - 8.5rem);
+}
+body .ui-dialog .tab-content .charsheet .section-weaponskills .box-combatskills .skill-row.collapse-container .collapse:not(:checked) ~ input[type=checkbox].describe {
+  left: calc(100% - 16rem);
+}
+body .ui-dialog .tab-content .charsheet .section-weaponskills .box-combatskills .skill-row.collapse-container .collapse:checked ~ input[type=checkbox].describe {
+  left: calc(100% - 8.5rem);
+}
+body .ui-dialog .tab-content .charsheet .section-weaponskills {
+  /*.box {
+     //border-top: 5px solid var(--border-color);
+     //border-right: 6px solid var(--border-color);
+     //border-bottom: 6px solid var(--border-color);
+     //border-left: 1px solid var(--border-color);
+  }     
+  .label-input {
+     grid-template-columns: 1fr 3rem 3rem 3rem;
+     button {
+        min-width: calc(100% - 9rem);
+        span {
+           border: 0; 
+           overflow: hidden;
+        }
+     }
+
+     button[type=action] {
+        display: hidden;
+     }
+  }
+  input.exp-toggle {
+     display: none; 
+  }
+  .repitem:hover {
+     position: relative;
+     input.exp-toggle {
+       display: flex;
+       position: absolute;
+       left: -1rem;
+       width: 1rem;
+     } 
+     //border-bottom: 1px solid var(--border-color); 
+  }*/
 }
 body .ui-dialog .tab-content .charsheet .section-hitareas {
   display: flex;
@@ -3562,6 +3633,13 @@ body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells .co
 }
 body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells input[type=checkbox].describe {
   left: 5rem;
+  left: calc(100% - 13rem);
+}
+body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells .spell-row.collapse-container .collapse:not(:checked) ~ input[type=checkbox].describe {
+  left: calc(100% - 16rem);
+}
+body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells .spell-row.collapse-container .collapse:checked ~ input[type=checkbox].describe {
+  left: calc(100% - 13rem);
 }
 body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells > .repcontainer {
   width: 100%;
@@ -3667,6 +3745,24 @@ body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells .sp
 body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells .spell-row .expanded {
   line-height: unset;
   height: auto;
+}
+body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells .spell-row .expanded .spell-info.spell-effect {
+  border-top: 1px dashed var(--border-color);
+  display: grid;
+  grid-template-columns: 2rem auto 0.5rem 5rem 2rem 1fr;
+}
+body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells .spell-row .expanded .spell-info.spell-effect > * {
+  border: 0;
+  width: 100%;
+}
+body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells .spell-row .expanded .spell-info.spell-effect input[type=checkbox] {
+  border: 1px solid var(--border-color);
+  width: 1rem;
+  height: 1rem;
+}
+body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells .spell-row .expanded .spell-info.spell-effect select {
+  appearance: auto;
+  align-items: center;
 }
 body .ui-dialog .tab-content .charsheet .section-magicspells .box.box-spells .spell-row span.select-span.type-select {
   position: relative;
@@ -3917,6 +4013,9 @@ body .ui-dialog .tab-content .charsheet .section-abilities .box-ability .repcont
 }
 body .ui-dialog .tab-content .charsheet .section-abilities .box-ability .repcontainer .repitem .expanded .label-input.wide-text-input label {
   width: 68%;
+}
+body .ui-dialog .tab-content .charsheet .section-abilities .box-ability .repcontainer .repitem .expanded .label-input.wide-text-input.input-count-2 span.input-span {
+  width: 16%;
 }
 body .ui-dialog .tab-content .charsheet .section-abilities .box-ability .repcontainer .repitem .expanded input[type=checkbox] {
   width: 1.5rem;

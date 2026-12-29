@@ -60,7 +60,13 @@ mixin gear({name,attr,i18n,describe,move,enc})
       .box-gear .box-header h1:after { content: 'backpack' } 
       .box-storage .box-header h1:after { content: 'warehouse' } 
       .box-animal .box-header h1:after { content: 'chess_knight' } 
-      .box-herbsndrugs .box-header h1:after { content: 'eco' } 
+      .box-herbsndrugs .box-header h1:after { content: 'eco' }
+      .gear-row {
+         input[type=text] { text-transform: none;  }
+         .describe { 
+            //left: calc(100% - 9rem); 
+         }
+      }
       .expanded {
          position: relative; 
          background-color: transparent;

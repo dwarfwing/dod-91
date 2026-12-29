@@ -31,6 +31,10 @@ mixin repeatingSkills({name,attr,transl,fields,cost,impr,exp,b,altcosts,desc,hea
             else 
                +checkbox({name:'type',value:'b',class:'type-b-selected hidden'})
             +checkbox({name:'type',value:'asecret',class:'type-asecret-selected hidden'})
+            +checkbox({name:'improve_secret',value:1,class:'improve-mark improve-mark-normal hidden'})
+            +number({name:'improve_secret_value',value:0,class:'improve-mark-value improve-mark-value-secret hidden'})
+            +checkbox({name:'improve_perfect_secret',value:1,class:'improve-mark improve-mark-perfect hidden'})
+            +number({name:'improve_perfect_secret_value',value:0,class:'improve-mark-value improve-mark-perfect-value-secret hidden'})
             +number({name:'encumb_mod',value:'',class:'encumb-mod-variable hidden'})
             +collapse
             if desc 
@@ -91,7 +95,7 @@ mixin repeatingSkills({name,attr,transl,fields,cost,impr,exp,b,altcosts,desc,hea
                            +number({name:'cost'})
                         else 
                            +select({name:'cost'})
-                              if attr == 'languages'
+                              if attr == 'languages' || attr == 'magicskills'
                                  +option({value:'2',title:'Primärfärdighet','data-i18n-title':'primary-skill'})
                                     | 2
                               +option({value:'3',title:'Yrkesfärdighet','data-i18n-title':'profession-skill'})

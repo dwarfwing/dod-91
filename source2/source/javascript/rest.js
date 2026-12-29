@@ -1,5 +1,6 @@
 const resetExperience = async function({trigger,attributes,sections,casc}) {   
 
+   const desc = '';
    const primSkills = Array.from(spine.primaryskills, (x) => x.attr);
 
    const primarySkills = Array.from(sections['repeating_primaryskills'], (x) => `repeating_primaryskills_${x}`);
@@ -16,12 +17,23 @@ const resetExperience = async function({trigger,attributes,sections,casc}) {
    //k.log(`All skills to be rested: ${JSON.stringify(allArray)}`);
 
    allArray.forEach( skill => {
-      if ( attributes[`${skill}_improve`] != 0 ) {
-         const name = attributes[`${skill}_name`];
+      const name = attributes[`${skill}_name`];
+      if ( attributes[`${skill}_improve`] == 1 || attributes[`${skill}_improve_perfect`] == 1 ) {
          k.log(`Rested ${name}`);
       } 
+      // NEW
+      if ( attributes[`${skill}_improve_secret`] == 1 || attributes[`${skill}_improve_perfect`] == 1 ) {
+         k.log(`Rested ${name}`);
+         const erf = attributes[`${skill}_erf`]; 
+         attributes[`${skill}_erf`] = parseInt(erf) + parseInt(attributes[`${skill}_improve_secret_value`]) + parseInt(attributes[`${skill}_improve_perfect_value`])
+      } 
       attributes[`${skill}_improve`] = 0; 
-      attributes[`${skill}_improve_perfect`] = 0; 
+      attributes[`${skill}_improve_perfect`] = 0;
+      // NEW 
+      attributes[`${skill}_improve_secret`] = 0; 
+      attributes[`${skill}_improve_secret_value`] = 0; 
+      attributes[`${skill}_improve_perfect_secret`] = 0; 
+      attributes[`${skill}_improve_perfect_secret_value`] = 0; 
    });
    attributes.set(); 
 
@@ -32,6 +44,7 @@ const resetExperience = async function({trigger,attributes,sections,casc}) {
 k.registerFuncs({resetExperience});
 
 const useExperience = async function({trigger,attributes,sections,casc}) {
+   const desc = '';
    // Multiplier to increase one step FROM the FV of the key
    const improveCost = {
       1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 

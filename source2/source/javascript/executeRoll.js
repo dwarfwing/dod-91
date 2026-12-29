@@ -41,6 +41,7 @@ const executeRoll = async function ({rollObj,attributes,sections}) {
       } 
       else if (rollObj.damageRoll) {
          rollObj.rollStr = rollObj.damageRoll;
+         computeObj.hitAreaDie = '1D20';
       }
       else if (rollObj.painRoll) {
          rollObj.rollStr = rollObj.painRoll;
@@ -176,7 +177,8 @@ const executeRoll = async function ({rollObj,attributes,sections}) {
       
       computeObj.damageRoll = rollObj.secretRoll ? attributes['templatestartsecret'] + ` {{roll-name=${rollObj.name}}}` : attributes['templatestart'] + ` {{roll-name=${rollObj.name}}}`;
 
-      computeObj.damageRoll += ` {{target-area=[[1D6]]}} {{hitareas=true}} {{hitareaRoll=[[0]]}} {{calcdamage=[[0]]}} {{damageTotal=[[0]]}} {{calcpain=[[0]]}} {{painTotal=[[0]]}} {{perfect=[[${rollObj.perfect}]]}}`;
+      computeObj.damageRoll += ` {{calcdamage=[[0]]}} {{damageTotal=[[0]]}} {{calcpain=[[0]]}} {{painTotal=[[0]]}} {{perfect=[[${rollObj.perfect}]]}}`;
+      computeObj.damageRoll += ` {{hitarearoll=[[1D20]]}} {{hitareadetails=[[1]]}} {{hitarea=[[0]]}}`; // removed  {{target-area=[[1D20]]}} {{hitareas=[[0]]}} 
       //k.log(`REsult ${roll.results.roll1.result} with ttarget ${rollObj.target} is perfect ${roll.results.roll1.result < (Math.floor(rollObj.target / 10)||0)}`)
       
       computeObj.damageRoll += ` {{damage=[[${rollObj.damageDice} [${getTranslationByKey('damage')}] ${rollObj.damageBonusStr}]]}} {{totals=[0]}}`;
@@ -185,18 +187,20 @@ const executeRoll = async function ({rollObj,attributes,sections}) {
          computeObj.damageRoll += ` {{pain=[[${rollObj.painDice} [${getTranslationByKey('pain')}]${rollObj.damageBonusStr}]]}}`;
          computeObj.damageRoll += ` {{painperfect=[[${rollObj.painDicePerf} [${getTranslationByKey('pain')}]${rollObj.damageBonusPerfStr}]]}}`;
       }
+      computeObj.damageRoll += rollObj.ranged == 1 ? ` {{ranged}}=[[1]] melee=[[0]]` : ` {{ranged}}=[[0]] melee=[[1]]`;
       k.log(`Damage compute Obj pre-escape: ${JSON.stringify(computeObj)}`);
       computeObj.damageRoll = k.escape(computeObj.damageRoll);
    }
 
+   // Removed, done witin damageRoll
    //computeObj.hitareaRoll = `&{template:dod91} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{roll-name=^{hitarea}}}`;
-   computeObj.hitareaRoll = rollObj.secretRoll ? attributes['templatestartsecret'] + ` {{roll-name=${rollObj.name}}}` : attributes['templatestart'] + ` {{roll-name=${rollObj.name}}}`;
+   /*  computeObj.hitareaRoll = rollObj.secretRoll ? attributes['templatestartsecret'] + ` {{roll-name=${rollObj.name}}}` : attributes['templatestart'] + ` {{roll-name=${rollObj.name}}}`;
    computeObj.hitareaRoll += ` {{hitarea=[[0]]}} {{hitareadetails=[[0]]}} {{perfect=[[${rollObj.perfect}]]}}`;
    computeObj.hitareaRoll += ` {{damage=${computeObj.damageTotal}}} {{damageperfect=${computeObj.damageTotal}}} {{calcdamage=[[${computeObj.calcDamage}]]}} ${calcPainStr}`; 
    k.log(`Hit area roll string: ${computeObj.hitareaRoll}`);
    computeObj.hitareaRoll = k.escape(computeObj.hitareaRoll);
 
-   computeObj.hitareadetails = 0; 
+   computeObj.hitareadetails = 0;  */
    /* if ( rollObj.hitAreaDie && rollObj.hitAreaDie == '6' && !rollObj.vehicleHitarea ) {
       //k.log(`Hit area is ${JSON.stringify(roll.results.hitarearoll.result)}`);
       computeObj.hitareadetails = 1; 
@@ -227,7 +231,7 @@ const executeRoll = async function ({rollObj,attributes,sections}) {
          case 12 : { computeObj.hitarea = getTranslationByKey('left-leg'); break; }
       }
    } */
-   if ( rollObj.hitAreaDie && rollObj.hitAreaDie == '20' && !rollObj.vehicleHitarea ) {
+   if ( rollObj.hitAreaDie && rollObj.hitAreaDie == '1D20' ) {
       //k.log(`Hit area is ${JSON.stringify(roll.results.hitarearoll.result)}`);
       computeObj.hitareadetails = 1; 
       switch (roll.results.hitarearoll.result) {

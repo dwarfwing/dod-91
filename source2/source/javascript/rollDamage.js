@@ -3,6 +3,7 @@ const rollDamage = async function ({trigger,attributes,sections,casc}) {
    rollObj = {};
    if (trigger.originalRollId) {  
       rollObj.damageRoll = k.unescape(trigger.originalRollId);
+      rollObj.hitAreaDie = '1D20';
       console.log(`Recorded damage data: ${JSON.stringify(rollObj.damageRoll)}`); 
       console.log(`Captured damage roll match was ${JSON.stringify(rollObj.damageRoll.match(/(?:\{\{roll-name=)([A-Za-zåäöÅÄÖ0-9+,_\-\\" ]*)(?:\}\})/u))}`);
       rollObj.name = rollObj.damageRoll.match(/(?:\{\{roll-name=)([A-Za-zåäöÅÄÖ0-9+,_\-\\" ]*)(?:\}\})/u) != null ?
@@ -65,6 +66,12 @@ const rollDamage = async function ({trigger,attributes,sections,casc}) {
       
       rollObj.painDice = rollObj.painDice.toString().replaceAll(/[Tt]/g,'D');
       rollObj.painDice = rollObj.painDice == '' ? '0' : rollObj.painDice; 
+         
+      const ranged = parseInt(attributes[`${row}_range`].toString().replaceAll(/\D*/g,''))||0; 
+      rollObj.ranged = ranged > 4 ? 1 : 0; 
+      console.log(`Weapon is ranged? ${rollObj.ranged}`);
+
+      rollObj.hitAreaDie = '1D20';
 
       //const dmgBonusStr = rollObj.damageBonus ? `+${rollObj.damageBonusStr}[${getTranslationByKey('damagebonus')}]` : '';
 
@@ -78,7 +85,9 @@ const rollDamage = async function ({trigger,attributes,sections,casc}) {
       //rollObj.rollStr += ` {{damageRoll=[[0]]}} {{painRoll=[[0]]}} {{hitarearoll=[[0]]}} {{button-label=^{damage}}} {{secretroll=[[${rollObj.secretRoll}]]}}`;
       rollObj.rollStr += ` {{damage=[[${rollObj.damageDice}[${getTranslationByKey('damage')}]${rollObj.damageBonusStr}]]}} {{calcdamage=[[0]]}} {{damageTotal=[[0]]}}`;
       rollObj.rollStr += ` {{pain=[[${rollObj.painDice}[${getTranslationByKey('pain')}]]]}} {{calcpain=[[0]]}} {{painTotal=[[0]]}}`;
-      rollObj.rollStr += ` {{secretroll=[[${rollObj.secretRoll}]]}} {{target-area=[[1D20]]}} {{hitareas=true}} {{hitareaRoll=[[0]]}}`;
+      rollObj.rollStr += ` {{secretroll=[[${rollObj.secretRoll}]]}}`;
+      rollObj.rollStr += ` {{hitarearoll=[[1D20]]}} {{hitareadie=${rollObj.hitareadie}}} {{hitarea=[[0]]}} {{hitareadetails=[[1]]}}`; // removed {{target-area=[[1D20]]}} {{hitareaRoll=[[0]]}}
+      rollObj.rollStr += rollObj.ranged == 1 ? ` {{ranged}}=[[1]] melee=[[0]]` : ` {{ranged}}=[[0]] melee=[[1]]`;
       rollObj.rollStr += ` {{perfect=[[0]]}}`;
     
    }

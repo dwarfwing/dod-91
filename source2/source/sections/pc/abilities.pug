@@ -57,7 +57,13 @@ mixin abilities
                      labelObj: {class: 'label-input-label right-align comma',attr:field.attr, 'data-i18n-title': field.title},
                      inputObj: iObj
                   })
-                  //-{type: field.type, name: field.attr, class:'label-input-input input-'+field.attr,trigger:{triggeredFuncs:[field.trigger]}}
+               //-.label-input.wide-text-input.input-count-2
+                  label.label-input-label.right-align.comma.label-input__text Effekt
+                  span.input-span.input-0
+                     +text({name:'effect1_dice'}).label-input-input.input-effect
+                  span.input-span.input-1
+                     +text({name:'effect1_metric'}).label-input-input.input-effect
+               //-{type: field.type, name: field.attr, class:'label-input-input input-'+field.attr,trigger:{triggeredFuncs:[field.trigger]}}
 +scss.
    .section-abilities {
       .box-ability {
@@ -201,6 +207,11 @@ mixin abilities
                   }
                   .label-input.wide-text-input {
                      label { width: 68%; }
+                     &.input-count-2 {
+                        span.input-span {
+                           width: 16%; 
+                        }
+                     }
                   }
                   input[type=checkbox] {
                      width: 1.5rem;

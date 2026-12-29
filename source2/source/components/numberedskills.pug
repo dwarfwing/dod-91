@@ -11,6 +11,10 @@ mixin numberedSkills({name,attr,transl,fields,max,cost})
             +number({name:attr+'_'+skill+'_b',value:0,class:'hidden'})
             +text({name:attr+'_'+skill+'_text',class:'hidden'})
             +checkbox({name:attr+'_'+skill+'_type',value:'b',class:'type-b-selected hidden'})
+            +checkbox({name:attr+'_'+skill+'improve_secret',value:1,class:'improve-mark improve-mark-normal hidden'})
+            +number({name:attr+'_'+skill+'improve_secret_value',value:0,class:'improve-mark-value improve-mark-value-secret hidden'})
+            +checkbox({name:attr+'_'+skill+'improve_perfect_secret',value:1,class:'improve-mark improve-mark-perfect hidden'})
+            +number({name:attr+'_'+skill+'improve_perfect_secret_value',value:0,class:'improve-mark-value improve-mark-perfect-value-secret hidden'})
             +checkbox({name:attr+'_'+skill+'_collapse',class:'collapse',value:1})
             .collapsed
                .label-input.input-count-6

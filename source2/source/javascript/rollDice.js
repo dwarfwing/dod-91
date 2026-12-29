@@ -45,6 +45,9 @@ const rollWeaponAttack = function ({trigger,attributes,sections,casc}) {
    console.log(`------- damage dice: ${rollObj.damageDice}, pain dice : ${rollObj.painDice}`);
    console.log(`------- Perfect damage: ${rollObj.damageDicePerf}, perfect pain : ${rollObj.painDicePerf}`);
 
+   const ranged = parseInt(attributes[`${row}_range`].toString().replaceAll(/\D*/g,''))||0; 
+   rollObj.ranged = ranged > 4 ? 1 : 0; 
+
    // Overencumberance modifier
    if ( attributes.smi_encumb_mod != '' && attributes[`${rollObj.skillAttr}_attr`] == 'smi' ) {
       k.log(`Weapon skill ${rollObj.skillAttr} is based on SMI and there is a negative SMI modifier`);
@@ -74,7 +77,7 @@ const rollWeaponAttack = function ({trigger,attributes,sections,casc}) {
    rollObj.secretRoll = attributes[`${rollObj.skillAttr}_type`] == 'asecret' ? 1 : rollObj.secretRoll; 
 
    rollObj.rollStr = rollObj.secretRoll ? attributes['templatestartsecret'] + ` {{roll-name=${rollObj.name}}}` : attributes['templatestart'] + ` {{roll-name=${rollObj.name}}}`;
-   rollObj.rollStr += ` {{roll1=[[1d20cs<1cf>20]]}} {{roll2=[[1d20cs<${rollObj.rollSkill}cf>20]]}} {{rolld3=[[1D3]]}} {{target=[[${parseInt(rollObj.target)}${encumbranceModStr}]]}}`;
+   rollObj.rollStr += ` {{roll1=[[1d20cs<1cf>20]]}} {{roll2=[[1d20cs<${rollObj.rollSkill}cf>20]]}} {{rolld3=[[1D3]]}} {{target=[[${parseInt(rollObj.target)}${encumbranceModStr}]]}} {{ranged=[[${rollObj.ranged}]]}}`;
    rollObj.rollStr += ` {{damageRoll=[[0]]}} {{painRoll=[[0]]}} {{button-label=^{damage}}} {{secretroll=[[${rollObj.secretRoll}]]}}`;
 
 
@@ -194,6 +197,10 @@ const rollRepeatingSpell = async function ({trigger,attributes,sections,casc}) {
    const rollModStr = parseInt(rollObj.rollSkillMod) != 0 ? ` ${rollObj.rollSkillMod}[${k.getTranslationByKey('skill-mod')}]` : ``;
    //rollObj.target = rollObj.rollSkill + rollObj.rollSkillMod - rollObj.rollEffectMod;
    rollObj.target = rollObj.rollSkill;
+
+   if( attributes[`${rollObj.skillAttr}_effect1`] == 1 ) {
+
+   }
  
    rollObj.secretRoll = attributes.whisper == '/sr' ? 1 : 0;
    rollObj.secretRoll = attributes[`${rollObj.skillAttr}_type`] == 'asecret' ? 1 : rollObj.secretRoll; 
@@ -202,6 +209,33 @@ const rollRepeatingSpell = async function ({trigger,attributes,sections,casc}) {
 
    rollObj.rollStr += ` {{roll1=[[1d20cs<1cf>20]]}} {{roll2=[[1d20cs<${rollObj.rollSkill}cf>20]]}} {{rolld3=[[1D3]]}} {{spell-level=[[${rollObj.spellLevel}]]}} {{target=[[${parseInt(rollObj.target)}${effectModStr}${rollModStr}]]}} {{secretroll=[[${rollObj.secretRoll}]]}}`;
 
+   rollObj.effectName = attributes[`${rollObj.skillAttr}_effect1_name`];
+   if( attributes[`${rollObj.skillAttr}_effect1`] == 1 ) {
+      if( attributes[`${rollObj.skillAttr}_effect1_type`] == 'damage' ) {
+         rollObj.damageButton = true;
+         rollObj.damageDice = attributes[`${rollObj.skillAttr}_effect1_dice`];
+         rollObj.damageDice = rollObj.damageDice.toString().replaceAll(/[Tt]/g,'D');
+         rollObj.damageDice = rollObj.damageDice.toString().replaceAll(/E/g,rollObj.spellLevel); 
+         rollObj.damageDicePerf = rollObj.damageDice; 
+         rollObj.damageBonusStr = rollObj.damageBonusPerfStr = rollObj.painBonusPerfStr = rollObj.painBonusPerfStr = '';
+         console.log('Spell damage roll object : '+JSON.stringify(rollObj));
+         rollObj.rollStr += ` {{damageRoll=[[0]]}} {{painRoll=[[0]]}} {{button-label=^{damage}}}`        
+         if ( attributes['use_sp'] == 1 ) {
+            //console.log(`------- Calculating pain dice: ${attributes[`${rollObj.skillAttr}_pain`]}`);
+            //rollObj.painDice = attributes[`${rollObj.skillAttr}_pain`];
+            rollObj.painDice = rollObj.damageDice;
+            rollObj.painDicePerf = rollObj.damageDice;
+            //rollObj.painDice = rollObj.painDice.toString().replaceAll(/[Tt]/g,'D');
+         } else { 
+            console.log(`------- No pain dice: ${attributes[`${rollObj.skillAttr}_pain`]}`);
+            rollObj.painDice = 0; 
+         }
+      } else {
+         rollObj.effectButton = true; 
+         rollObj.effectDice = attributes[`${rollObj.skillAttr}_effect1_dice`];
+         rollObj.effectDice = rollObj.effectDice.toString().replaceAll(/E/g,rollObj.spellLevel); 
+      }
+   }
 
    //k.log(`Roll object before execute: ${JSON.stringify(rollObj)}`);
    //const rollCrit = Math.ceil(rollSkill / 10) != 0 ? Math.ceil(rollSkill / 10) : 1;

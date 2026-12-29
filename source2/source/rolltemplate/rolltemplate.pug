@@ -71,12 +71,6 @@ rolltemplate.sheet-rolltemplate-dod91
             +templateConditionalDisplay('computed::damageRoll')
                .sheet-roll-damage.sheet-roll-damage-button
                   span.damage-roll-button [{{button-label}}](~{{character_name}}|rolldamage||{{computed::damageRoll}})
-            +rollTotal({values:'computed::abilityfail 1'})
-               .sheet-roll-resonance.sheet-roll-resonance-button
-                  span.resonance-roll-button [{{resonance-label}}](~{{character_name}}|rollResonance)
-            +rollTotal({values:'computed::abilityfail 2'})
-               .sheet-roll-resonance.sheet-roll-resonance-button.sheet-roll-resonance-button-crit
-                  span.resonance-roll-button [{{resonance-label}}](~{{character_name}}|rollResonanceCrit)
             +templateConditionalDisplay('hitareas')
                .sheet-roll-damage.sheet-roll-damage-button.hit-area-buttons
                   label(data-i18n='target-area') Träffområde
@@ -92,7 +86,7 @@ rolltemplate.sheet-rolltemplate-dod91
                   label(data-i18n='hitarea') träffområde
                   span.align-center {{hitarearoll}} 
                //-+templateConditionalDisplay('computed::hitarea')
-               +rollTotal({values:'computed::hitareadetails 1'})
+               +rollTotal({values:'hitareadetails 1'})
                   .sheet-roll-result 
                      |{{computed::hitarea}}
             +templateConditionalDisplay('easy')
